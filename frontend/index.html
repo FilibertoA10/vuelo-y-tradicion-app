@@ -14,9 +14,11 @@
             <h1>Vuelo y Tradición</h1>
         </div>
         <ul class="nav-links">
+            <li><a href="artesano.html">Acceso artesanos</a></li>
             <li><a href="#">Inicio</a></li>
             <li><a href="#catalogo">Artesanías</a></li>
             <li><a href="#equipo">El Equipo</a></li>
+            <li><a href="registro.html">Registra tu taller</a></li>
         </ul>
     </nav>
     <!-- CABECERA PRINCIPAL (BANNER Y BÚSQUEDA) -->
@@ -102,12 +104,13 @@
             <p>Cada obra es de comercio justo y directo. Tu pedido va sin intermediarios al WhatsApp del artesano.</p>
         </div>
 
-        <!-- Filtros Rápidos -->
+     <!-- Filtros Rápidos -->
         <div class="filtros-container">
-            <button class="filtro-btn activo">Todos</button>
-            <button class="filtro-btn">Textiles</button>
-            <button class="filtro-btn">Barro y Alfarería</button>
-            <button class="filtro-btn">Palma y Cestería</button>
+            <button class="filtro-btn activo" data-category="">Todos</button>
+            <button class="filtro-btn" data-category="Textiles">Textiles</button>
+            <button class="filtro-btn" data-category="Esculturas">Esculturas</button>
+            <button class="filtro-btn" data-category="Dulces">Dulces</button>
+            <button class="filtro-btn" data-category="Pinturas">Pinturas</button>
         </div>
 
         <!-- Grid de Productos -->
@@ -181,6 +184,34 @@
             <p>Desarrollado por el Ing. Filiberto Domínguez, Ing. Giovanni Sosa e Ing. Joseph Bastar.</p>
         </div>
     </footer>
+    <!-- MODAL DEL CARRITO DE COMPRAS -->
+    <div id="cart-modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:9999;align-items:center;justify-content:center;padding:1rem;">
+        <div style="background:#fff;width:100%;max-width:520px;max-height:88vh;border-radius:14px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 12px 35px rgba(0,0,0,.25);font-family:inherit;">
+            <div style="padding:1rem 1.25rem;background:#2b2118;color:#fff;display:flex;justify-content:space-between;align-items:center;">
+                <h3 style="margin:0;font-size:1.15rem;">🛒 Tu Pedido</h3>
+                <button id="close-cart-btn" style="background:none;border:none;color:#fff;font-size:1.5rem;cursor:pointer;line-height:1;">&times;</button>
+            </div>
+
+            <div id="cart-items-container" style="padding:1rem 1.25rem;overflow-y:auto;flex:1;">
+                <!-- Aquí se pintan los productos -->
+            </div>
+
+            <div style="padding:1rem 1.25rem;border-top:1px solid #e6dfd5;background:#faf7f2;">
+                <div style="margin-bottom:.75rem;">
+                    <label for="buyer-name" style="display:block;font-size:.85rem;font-weight:600;margin-bottom:.25rem;color:#3d2f23;">Tu nombre (opcional, para el reporte):</label>
+                    <input id="buyer-name" type="text" placeholder="Ej. Juan Pérez" style="width:100%;padding:.55rem .75rem;border:1px solid #d4ccc2;border-radius:8px;box-sizing:border-box;font:inherit;">
+                </div>
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.9rem;font-size:1.1rem;font-weight:700;color:#2b2118;">
+                    <span>Total estimado:</span>
+                    <span id="cart-total">$0.00 MXN</span>
+                </div>
+                <div id="cart-actions" style="display:flex;flex-direction:column;gap:.5rem;">
+                    <!-- Botones de envío al artesano -->
+                </div>
+            </div>
+        </div>
+    </div>
+<script src="js/config.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>

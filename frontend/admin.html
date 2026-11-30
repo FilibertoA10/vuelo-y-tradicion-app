@@ -36,15 +36,22 @@
       </form>
     </section>
 
-    <!-- Panel -->
+  <!-- Panel -->
     <section id="dashView" hidden>
+      <div class="admin-perfil" style="display: flex; align-items: center; gap: 1rem; padding: 1rem 1.25rem; margin-bottom: 1.5rem; background: #fff; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.06);">
+        <img src="admin.jpeg" alt="Foto de administrador" style="width: 64px; height: 64px; border-radius: 50%; object-fit: cover; border: 2px solid #E9A91B;">
+        <div>
+          <h2 style="margin: 0; font-size: 1.15rem;">Ing. Filiberto Domínguez</h2>
+          <p style="margin: 0.2rem 0 0; font-size: 0.9rem; color: #666;">Administrador · Impulsando el comercio justo del Totonacapan</p>
+        </div>
+      </div>
+
       <h1 class="panel-title">Panel de administración</h1>
       <div class="tabs" role="tablist">
-        <button class="tab active" role="tab" data-tab="products" aria-selected="true">Inventario</button>
-        <button class="tab" role="tab" data-tab="artisans" aria-selected="false">Talleres</button>
-      </div>
-      <p id="flash" class="flash" role="status" hidden></p>
-
+     <button class="tab active" role="tab" data-tab="products" aria-selected="true">Inventario</button>
+     <button class="tab" role="tab" data-tab="artisans" aria-selected="false">Talleres</button>
+   </div>
+   <p id="flash" class="flash" role="status" hidden></p>
       <!-- Inventario -->
       <div id="tab-products" class="tab-panel">
         <div class="panel-bar">
@@ -60,8 +67,16 @@
           <div>
             <label for="pCategory">Categoría</label>
             <input id="pCategory" list="categoryList" maxlength="60" required>
-            <datalist id="categoryList"><option>Textiles</option><option>Vainilla</option><option>Bebidas</option><option>Madera</option><option>Alfarería</option></datalist>
-          </div>
+<datalist id="categoryList">
+              <option>Textiles</option>
+              <option>Esculturas</option>
+              <option>Pinturas</option>
+              <option>Dulces</option>
+              <option>Vainilla</option>
+              <option>Bebidas</option>
+              <option>Madera</option>
+              <option>Alfarería</option>
+            </datalist>          </div>
           <div><label for="pPrice">Precio (MXN)</label><input id="pPrice" type="number" min="0.01" step="0.01" required></div>
           <div><label for="pStock">Existencias</label><input id="pStock" type="number" min="0" step="1" value="1" required></div>
           <div class="check"><label><input id="pActive" type="checkbox" checked> Visible en la tienda</label></div>
@@ -117,7 +132,7 @@
 
         <div class="table-wrap">
           <table class="data-table">
-            <thead><tr><th>Foto</th><th>Taller</th><th>Artesano/a</th><th>Comunidad</th><th>WhatsApp</th><th>Piezas</th><th><span class="sr-only">Acciones</span></th></tr></thead>
+            <thead><tr><th>Foto</th><th>Taller</th><th>Artesano/a</th><th>Comunidad</th><th>WhatsApp</th><th>Piezas</th><th>Estado</th><th><span class="sr-only">Acciones</span></th></tr></thead>
             <tbody id="artisanRows"></tbody>
           </table>
         </div>

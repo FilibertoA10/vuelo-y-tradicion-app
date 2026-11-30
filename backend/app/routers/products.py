@@ -1,12 +1,13 @@
 from typing import List, Optional
+from pydantic import BaseModel, Field
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Response
 from sqlalchemy.orm import Session, joinedload
 
 from ..database import get_db
-from ..models import Artisan, Product
+from ..models import Artisan, Product, User
 from ..schemas import ProductCreate, ProductOut, ProductUpdate
-from ..security import require_admin
+from ..security import get_current_user, require_admin
 from ..utils import like_pattern
 
 router = APIRouter(prefix="/api", tags=["Productos"])
@@ -108,10 +109,93 @@ def update_product(product_id: int, data: ProductUpdate, db: Session = Depends(g
     db.refresh(product)
     return product
 
-
 @router.delete("/products/{product_id}", status_code=204, dependencies=[Depends(require_admin)])
 def delete_product(product_id: int, db: Session = Depends(get_db)):
     product = _get_or_404(db, product_id)
     db.delete(product)
     db.commit()
     return Response(status_code=204)
+
+# ---------- Artesano (su propio taller) ----------
+def _get_my_artisan(db: Session, user: User) -> Artisan:
+    artisan = db.query(Artisan).filter(Artisan.user_id == user.id).first()
+    if artisan is None:
+        raise HTTPException(status_code=403, detail="Esta cuenta no tiene un taller asociado.")
+    return artisan
+
+
+@router.get("/my/workshop")
+def my_workshop(user: User = Depends(get_current_user), db: Session = Depends(get_db)):
+    """Devuelve el estado de aprobación del taller del artesano logueado."""
+    artisan = _get_my_artisan(db, user)
+    return {
+        "artisan_id": artisan.id,
+        "workshop_name": artisan.workshop_name,
+        "full_name": artisan.full_name,
+        "is_approved": artisan.is_approved,
+    }
+
+
+@router.get("/my/products", response_model=List[ProductOut])
+def my_list_products(user: User = Depends(get_current_user), db: Session = Depends(get_db)):
+    artisan = _get_my_artisan(db, user)
+    if not artisan.is_approved:
+        raise HTTPException(status_code=403, detail="Tu taller aún está pendiente de aprobación.")
+    return _filtered(db, None, None, artisan.id, only_active=False)
+
+
+@router.post("/my/products", response_model=ProductOut, status_code=201)
+def my_create_product(
+    data: ProductCreate,
+    user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    artisan = _get_my_artisan(db, user)
+    if not artisan.is_approved:
+        raise HTTPException(status_code=403, detail="Tu taller aún está pendiente de aprobación.")
+    payload = data.model_dump()
+    payload["artisan_id"] = artisan.id  # fuerza que el producto quede en su propio taller
+    product = Product(**payload)
+    db.add(product)
+    db.commit()
+    db.refresh(product)
+    return product
+
+@router.delete("/my/products/{product_id}", status_code=204)
+def my_delete_product(
+    product_id: int,
+    user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    artisan = _get_my_artisan(db, user)
+    product = _get_or_404(db, product_id)
+    if product.artisan_id != artisan.id:
+        raise HTTPException(status_code=403, detail="No puedes eliminar productos de otro taller.")
+    db.delete(product)
+    db.commit()
+    return Response(status_code=204)
+
+
+class StockUpdate(BaseModel):
+    stock: int = Field(..., ge=0)
+
+
+@router.patch("/my/products/{product_id}/stock", response_model=ProductOut)
+def my_update_stock(
+    product_id: int,
+    data: StockUpdate,
+    user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    artisan = _get_my_artisan(db, user)
+    if not artisan.is_approved:
+        raise HTTPException(status_code=403, detail="Tu taller aún está pendiente de aprobación.")
+    product = _get_or_404(db, product_id)
+    if product.artisan_id != artisan.id:
+        raise HTTPException(status_code=403, detail="No puedes modificar productos de otro taller.")
+    product.stock = data.stock
+    db.commit()
+    db.refresh(product)
+    return product
+
+

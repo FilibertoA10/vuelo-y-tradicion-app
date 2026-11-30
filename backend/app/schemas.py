@@ -1,3 +1,4 @@
+import re
 from typing import List, Optional
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
@@ -30,6 +31,7 @@ class ArtisanUpdate(BaseModel):
     bio: Optional[str] = Field(default=None, max_length=2000)
     phone_whatsapp: Optional[str] = None
     profile_image_url: Optional[str] = Field(default=None, max_length=255)
+    is_approved: Optional[bool] = None
 
     @field_validator("phone_whatsapp")
     @classmethod
@@ -41,6 +43,7 @@ class ArtisanOut(ArtisanBase):
     model_config = ConfigDict(from_attributes=True)
 
     id: int
+    is_approved: bool = True
 
 
 class ArtisanListOut(ArtisanOut):
@@ -91,6 +94,56 @@ class ArtisanDetail(ArtisanOut):
 class LoginRequest(BaseModel):
     email: str = Field(min_length=3, max_length=120)
     password: str = Field(min_length=1, max_length=128)
+
+
+_EMAIL_RE = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]{2,}$")
+
+
+class RegisterRequest(BaseModel):
+    """Registro de un taller nuevo (formulario público registro.html)."""
+
+    email: str = Field(min_length=3, max_length=120)
+    password: str = Field(min_length=8, max_length=72)
+    full_name: str = Field(min_length=2, max_length=150)
+    workshop_name: str = Field(min_length=2, max_length=150)
+    community: str = Field(min_length=2, max_length=100)
+    phone_whatsapp: str
+
+    @field_validator("full_name", "workshop_name", "community")
+    @classmethod
+    def _strip(cls, value: str) -> str:
+        value = value.strip()
+        if len(value) < 2:
+            raise ValueError("Debe tener al menos 2 caracteres.")
+        return value
+
+    @field_validator("email")
+    @classmethod
+    def _email(cls, value: str) -> str:
+        value = value.strip().lower()
+        if not _EMAIL_RE.match(value):
+            raise ValueError("Correo no válido.")
+        return value
+
+    @field_validator("phone_whatsapp")
+    @classmethod
+    def _phone(cls, value: str) -> str:
+        return normalize_phone(value)
+
+    @field_validator("password")
+    @classmethod
+    def _password(cls, value: str) -> str:
+        if not re.search(r"[A-Za-z]", value) or not re.search(r"\d", value):
+            raise ValueError("La contraseña debe incluir al menos una letra y un número.")
+        if len(value.encode("utf-8")) > 72:
+            raise ValueError("La contraseña es demasiado larga.")
+        return value
+
+
+class RegisterOut(BaseModel):
+    ok: bool = True
+    message: str
+    requires_approval: bool = True
 
 
 class TokenOut(BaseModel):

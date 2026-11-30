@@ -30,6 +30,7 @@ CREATE TABLE IF NOT EXISTS artisans (
     bio               TEXT NULL,
     phone_whatsapp    VARCHAR(20)  NOT NULL,        -- Solo dígitos con lada: 5217841234567
     profile_image_url VARCHAR(255) NULL,
+    is_approved       BOOLEAN NOT NULL DEFAULT TRUE,   -- FALSE = registro pendiente de aprobación
     created_at        TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     CONSTRAINT fk_artisan_user FOREIGN KEY (user_id)
         REFERENCES users(id) ON DELETE SET NULL

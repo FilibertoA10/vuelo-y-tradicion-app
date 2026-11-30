@@ -2,6 +2,19 @@
 import logging
 import os
 import secrets
+"""Configuración central. Todo sale de variables de entorno (ver .env.example)."""
+import logging
+import os
+import secrets
+from pathlib import Path
+from dotenv import load_dotenv  # <-- 1. Agrega esta herramienta
+
+load_dotenv()  # <-- 2. Ejecuta la lectura del archivo .env
+
+logger = logging.getLogger("vuelo_y_tradicion")
+
+BASE_DIR = Path(__file__).resolve().parent.parent
+# ... el resto de tu código se queda exactamente igual ...
 from pathlib import Path
 
 logger = logging.getLogger("vuelo_y_tradicion")

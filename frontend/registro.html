@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Registra tu taller · Vuelo y Tradición</title>
+<link rel="stylesheet" href="css/registro.css">
+</head>
+<body>
+<div class="pagina">
+
+  <!-- Lado decorativo: voladores de Papantla y vainilla -->
+  <aside class="panel" aria-hidden="true">
+    <svg class="ilustracion" viewBox="0 0 400 560" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img">
+      <defs>
+        <linearGradient id="cielo" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#FFF6CC"/>
+          <stop offset="1" stop-color="#FBDF7A"/>
+        </linearGradient>
+        <linearGradient id="palo" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#7A4E2A"/>
+          <stop offset=".5" stop-color="#A67444"/>
+          <stop offset="1" stop-color="#6B4122"/>
+        </linearGradient>
+      </defs>
+
+      <rect width="400" height="560" fill="url(#cielo)"/>
+      <circle cx="318" cy="92" r="46" fill="#FFFFFF" opacity=".75"/>
+      <circle cx="318" cy="92" r="30" fill="#F7C531"/>
+
+      <!-- Colinas -->
+      <path d="M0 470 Q90 420 190 465 T400 440 V560 H0Z" fill="#6DA25A"/>
+      <path d="M0 505 Q120 465 230 500 T400 485 V560 H0Z" fill="#3E7C3A"/>
+
+      <!-- Palo -->
+      <rect x="190" y="118" width="20" height="372" fill="url(#palo)"/>
+      <rect x="190" y="250" width="20" height="5" fill="#5A3519" opacity=".5"/>
+      <rect x="190" y="340" width="20" height="5" fill="#5A3519" opacity=".5"/>
+      <rect x="190" y="430" width="20" height="5" fill="#5A3519" opacity=".5"/>
+
+      <!-- Cuadro giratorio -->
+      <rect x="150" y="132" width="100" height="10" rx="3" fill="#8B5A2B"/>
+      <rect x="170" y="142" width="60" height="8" rx="3" fill="#A67444"/>
+
+      <!-- Caporal tocando la flauta, arriba del palo -->
+      <g>
+        <rect x="183" y="94" width="34" height="8" rx="3" fill="#C8402B"/>
+        <rect x="190" y="70" width="20" height="26" rx="6" fill="#E9A91B"/>
+        <circle cx="200" cy="62" r="9" fill="#E8B58A"/>
+        <path d="M190 56 L200 36 L210 56Z" fill="#C8402B"/>
+        <path d="M193 50 L200 30 L207 50Z" fill="#FFFFFF" opacity=".85"/>
+        <rect x="205" y="68" width="22" height="3" rx="1.5" fill="#4A3320"/>
+      </g>
+
+      <!-- Cuerdas -->
+      <g fill="none" stroke="#B88A4B" stroke-width="2" stroke-linecap="round">
+        <path d="M172 150 C 110 190, 80 250, 92 300"/>
+        <path d="M228 150 C 290 200, 322 260, 312 330"/>
+        <path d="M185 150 C 130 230, 150 330, 128 390"/>
+        <path d="M215 150 C 270 240, 255 340, 282 410"/>
+      </g>
+
+      <!-- Voladores, cabeza abajo -->
+      <g id="v1" transform="translate(92 300) rotate(12)">
+        <rect x="-8" y="0" width="16" height="30" rx="6" fill="#C8402B"/>
+        <rect x="-8" y="14" width="16" height="5" fill="#FFFFFF"/>
+        <circle cx="0" cy="38" r="8" fill="#E8B58A"/>
+        <path d="M-9 44 L0 62 L9 44Z" fill="#2E7D32"/>
+        <path d="M-5 44 L0 56 L5 44Z" fill="#F7C531"/>
+      </g>
+      <g id="v2" transform="translate(312 330) rotate(-14)">
+        <rect x="-8" y="0" width="16" height="30" rx="6" fill="#2E7D32"/>
+        <rect x="-8" y="14" width="16" height="5" fill="#F7C531"/>
+        <circle cx="0" cy="38" r="8" fill="#E8B58A"/>
+        <path d="M-9 44 L0 62 L9 44Z" fill="#C8402B"/>
+        <path d="M-5 44 L0 56 L5 44Z" fill="#FFFFFF"/>
+      </g>
+      <g id="v3" transform="translate(128 390) rotate(8)">
+        <rect x="-8" y="0" width="16" height="30" rx="6" fill="#F7C531"/>
+        <rect x="-8" y="14" width="16" height="5" fill="#C8402B"/>
+        <circle cx="0" cy="38" r="8" fill="#E8B58A"/>
+        <path d="M-9 44 L0 62 L9 44Z" fill="#C8402B"/>
+        <path d="M-5 44 L0 56 L5 44Z" fill="#FFFFFF"/>
+      </g>
+      <g id="v4" transform="translate(282 410) rotate(-8)">
+        <rect x="-8" y="0" width="16" height="30" rx="6" fill="#FFFFFF" stroke="#E9C46A" stroke-width="1"/>
+        <rect x="-8" y="14" width="16" height="5" fill="#C8402B"/>
+        <circle cx="0" cy="38" r="8" fill="#E8B58A"/>
+        <path d="M-9 44 L0 62 L9 44Z" fill="#2E7D32"/>
+        <path d="M-5 44 L0 56 L5 44Z" fill="#F7C531"/>
+      </g>
+
+      <!-- Vainilla: planta con vainas -->
+      <g transform="translate(52 372)">
+        <path d="M0 130 C 10 90, 30 70, 40 30" fill="none" stroke="#2E6B2F" stroke-width="4" stroke-linecap="round"/>
+        <path d="M18 92 C -10 80, -14 56, 4 50 C 22 56, 28 76, 18 92Z" fill="#4C9A44"/>
+        <path d="M30 62 C 58 52, 66 30, 50 20 C 32 28, 26 46, 30 62Z" fill="#5BAA4F"/>
+        <!-- vainas -->
+        <path d="M44 34 C 52 70, 56 100, 50 132" fill="none" stroke="#3B2A1A" stroke-width="6" stroke-linecap="round"/>
+        <path d="M54 36 C 66 72, 72 98, 70 128" fill="none" stroke="#4A3320" stroke-width="5" stroke-linecap="round"/>
+        <path d="M34 40 C 36 76, 38 104, 30 134" fill="none" stroke="#3B2A1A" stroke-width="5" stroke-linecap="round"/>
+      </g>
+
+      <!-- Flor de vainilla -->
+      <g transform="translate(308 462) scale(.85)">
+        <g fill="#FFFBE3" stroke="#E9C46A" stroke-width="1.5">
+          <ellipse cx="0" cy="-22" rx="9" ry="22"/>
+          <ellipse cx="0" cy="-22" rx="9" ry="22" transform="rotate(72)"/>
+          <ellipse cx="0" cy="-22" rx="9" ry="22" transform="rotate(144)"/>
+          <ellipse cx="0" cy="-22" rx="9" ry="22" transform="rotate(216)"/>
+          <ellipse cx="0" cy="-22" rx="9" ry="22" transform="rotate(288)"/>
+        </g>
+        <circle r="9" fill="#F7C531"/>
+        <circle r="4" fill="#E9A91B"/>
+      </g>
+    </svg>
+
+    <div class="panel-texto">
+      <p class="panel-lema">Hecho a mano en el Totonacapan</p>
+      <p class="panel-sub">Del vuelo de los voladores al aroma de la vainilla: tu taller, al alcance de todos.</p>
+    </div>
+  </aside>
+
+  <!-- Formulario -->
+  <main class="lado-form">
+    <header class="marca">
+      <svg class="marca-flor" viewBox="-30 -30 60 60" aria-hidden="true">
+        <g fill="#FFFBE3" stroke="#E9A91B" stroke-width="2">
+          <ellipse cx="0" cy="-15" rx="7" ry="15"/>
+          <ellipse cx="0" cy="-15" rx="7" ry="15" transform="rotate(72)"/>
+          <ellipse cx="0" cy="-15" rx="7" ry="15" transform="rotate(144)"/>
+          <ellipse cx="0" cy="-15" rx="7" ry="15" transform="rotate(216)"/>
+          <ellipse cx="0" cy="-15" rx="7" ry="15" transform="rotate(288)"/>
+        </g>
+        <circle r="6" fill="#F7C531"/>
+      </svg>
+      <span>Vuelo y Tradición</span>
+    </header>
+    <section id="seccion-form">
+  <h1>Registra tu taller</h1>
+  <p class="intro">Solo toma un minuto. Llena tus datos y el equipo revisará tu registro para publicar tu taller.</p>
+
+    <form id="form-registro" novalidate autocomplete="off">
+      </section>
+
+        <div class="campo">
+          <label for="nombre">Tu nombre completo</label>
+          <input id="nombre" name="nombre" type="text" autocomplete="off" placeholder="Ej. María Hernández" maxlength="100" aria-describedby="err-nombre">
+          <p class="error" id="err-nombre" role="alert"></p>
+        </div>
+
+        <div class="campo">
+          <label for="taller">Nombre de tu taller o negocio</label>
+          <input id="taller" name="taller" type="text" autocomplete="off" placeholder="Ej. Nombre de tu taller o marca" maxlength="120" aria-describedby="err-taller">
+          <p class="error" id="err-taller" role="alert"></p>
+        </div>
+
+        <div class="campo">
+          <label for="comunidad">Comunidad</label>
+          <input id="comunidad" name="comunidad" type="text" autocomplete="off" list="comunidades" placeholder="Ej. Papantla de Olarte" maxlength="100" aria-describedby="err-comunidad">
+          <datalist id="comunidades"><option value="Papantla de Olarte"><option value="Coxquihui"><option value="Espinal"><option value="Zozocolco de Hidalgo"><option value="Coyutla"></datalist>
+          <p class="error" id="err-comunidad" role="alert"></p>
+        </div>
+
+        <div class="campo">
+          <label for="email">Correo electrónico</label>
+          <input id="email" name="email" type="email" autocomplete="off" placeholder="tucorreo@ejemplo.com" aria-describedby="err-email">
+          <p class="error" id="err-email" role="alert"></p>
+        </div>
+
+        <div class="campo">
+          <label for="whatsapp">WhatsApp</label>
+          <div class="telefono">
+            <span class="lada">+52</span>
+            <input id="whatsapp" name="whatsapp" type="tel" inputmode="numeric" autocomplete="off" placeholder="784 123 4567" maxlength="14" aria-describedby="ayuda-wa err-whatsapp">
+          </div>
+          <p class="ayuda" id="ayuda-wa">Por aquí te contactarán los clientes. Escribe 10 dígitos.</p>
+          <p class="error" id="err-whatsapp" role="alert"></p>
+        </div>
+
+        <div class="campo">
+          <label for="password">Contraseña</label>
+          <div class="con-boton">
+            <input id="password" name="password" type="password" autocomplete="new-password" placeholder="Mínimo 8 caracteres" maxlength="72" aria-describedby="err-password">
+            <button type="button" class="ojo" id="ver-pass" aria-label="Mostrar contraseña">Mostrar</button>
+          </div>
+          <div class="fuerza" aria-hidden="true"><span id="barra-fuerza"></span></div>
+          <p class="ayuda" id="texto-fuerza">Usa letras y números.</p>
+          <p class="error" id="err-password" role="alert"></p>
+        </div>
+
+        <div class="campo">
+          <label for="password2">Repite tu contraseña</label>
+          <input id="password2" name="password2" type="password" autocomplete="new-password" placeholder="Escríbela otra vez" maxlength="72" aria-describedby="err-password2">
+          <p class="error" id="err-password2" role="alert"></p>
+        </div>
+
+        <div class="campo check">
+          <label class="check-etiqueta">
+            <input type="checkbox" id="terminos" name="terminos">
+            <span>Acepto que mis datos se usen para mostrar mi perfil y contactarme por WhatsApp.</span>
+          </label>
+          <p class="error" id="err-terminos" role="alert"></p>
+        </div>
+
+        <p class="error error-general" id="err-general" role="alert"></p>
+
+        <button type="submit" class="boton" id="enviar">Registrar mi taller</button>
+        <p class="pie-form"><a href="index.html">← Volver a la tienda</a></p>
+      </form>
+
+
+    <section id="seccion-exito" class="exito" hidden tabindex="-1">
+      <svg viewBox="-30 -30 60 60" class="exito-flor" aria-hidden="true">
+        <g fill="#FFFBE3" stroke="#E9A91B" stroke-width="2">
+          <ellipse cx="0" cy="-15" rx="7" ry="15"/>
+          <ellipse cx="0" cy="-15" rx="7" ry="15" transform="rotate(72)"/>
+          <ellipse cx="0" cy="-15" rx="7" ry="15" transform="rotate(144)"/>
+          <ellipse cx="0" cy="-15" rx="7" ry="15" transform="rotate(216)"/>
+          <ellipse cx="0" cy="-15" rx="7" ry="15" transform="rotate(288)"/>
+        </g>
+        <circle r="6" fill="#F7C531"/>
+      </svg>
+      <h2>¡Gracias por registrarte!</h2>
+      <p id="mensaje-exito"></p>
+      <a class="boton" href="index.html">Volver a la tienda</a>
+    </section>
+  </main>
+</div>
+<script src="js/config.js"></script>
+<script src="js/registro.js"></script>
+</body>
+</html>

@@ -3,7 +3,7 @@ import uuid
 from fastapi import APIRouter, Depends, File, HTTPException, UploadFile
 
 from .. import config
-from ..security import require_admin
+from ..security import get_current_user
 
 router = APIRouter(prefix="/api/admin", tags=["Archivos"])
 
@@ -19,7 +19,7 @@ def detect_image_ext(head: bytes) -> str | None:
     return None
 
 
-@router.post("/uploads", dependencies=[Depends(require_admin)])
+@router.post("/uploads", dependencies=[Depends(get_current_user)])
 async def upload_image(file: UploadFile = File(...)):
     """Sube una fotografía (JPG, PNG o WEBP). Devuelve la ruta relativa para guardarla en el producto o taller."""
     max_bytes = config.MAX_UPLOAD_MB * 1024 * 1024

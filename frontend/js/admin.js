@@ -98,8 +98,17 @@
   wirePhoto("aFile", "aImage", "aPreview", "artisanError");
 
   /* ---------- Talleres ---------- */
+  function whatsappApproveUrl(a) {
+    const digits = (a.phone_whatsapp || "").replace(/\D/g, "");
+    const phone = digits.length === 10 ? `52${digits}` : digits;
+    const urlPanel = `${window.location.origin}/frontend/artesano.html`;
+    const text = `¡Hola ${a.full_name}! Tu taller "${a.workshop_name}" ha sido aprobado en Vuelo y Tradición. Ya puedes iniciar sesión y empezar a subir tus productos aquí: ${urlPanel}`;
+    return `https://wa.me/${phone}?text=${encodeURIComponent(text)}`;
+  }
+
+  /* ---------- Talleres ---------- */
   async function loadArtisans() {
-    state.artisans = await call("/artisans");
+    state.artisans = await call("/artisans/admin/all");  // incluye los registros pendientes
     $("artisanRows").innerHTML = state.artisans.map((a) => `
       <tr>
         <td><img class="thumb" src="${esc(assetUrl(a.profile_image_url))}" alt="" data-fallback></td>
@@ -108,14 +117,17 @@
         <td>${esc(a.community)}</td>
         <td>${esc(a.phone_whatsapp)}</td>
         <td>${a.product_count}</td>
+        <td><span class="badge ${a.is_approved ? "on" : "pending"}">${a.is_approved ? "Aprobado" : "Pendiente"}</span></td>
         <td class="row-actions">
+          ${a.is_approved
+            ? `<a class="btn-link" href="${whatsappApproveUrl(a)}" target="_blank" rel="noopener">Avisar WhatsApp</a>`
+            : `<button class="btn-link" type="button" data-approve-artisan="${a.id}">Aprobar</button>`}
           <button class="btn-link" type="button" data-edit-artisan="${a.id}">Editar</button>
           <button class="btn-link danger" type="button" data-del-artisan="${a.id}">Eliminar</button>
         </td>
-      </tr>`).join("") || `<tr><td colspan="7" class="muted">Aún no hay talleres.</td></tr>`;
-    $("pArtisan").innerHTML = state.artisans.map((a) => `<option value="${a.id}">${esc(a.workshop_name)}</option>`).join("");
+      </tr>`).join("") || `<tr><td colspan="8" class="muted">Aún no hay talleres.</td></tr>`;
+    $("pArtisan").innerHTML = state.artisans.filter((a) => a.is_approved).map((a) => `<option value="${a.id}">${esc(a.workshop_name)}</option>`).join("");
   }
-
   function openArtisanForm(a) {
     $("artisanForm").hidden = false;
     $("artisanFormTitle").textContent = a ? "Editar taller" : "Nuevo taller";
@@ -136,6 +148,14 @@
   $("artisanRows").addEventListener("click", async (e) => {
     const edit = e.target.closest("[data-edit-artisan]");
     const del = e.target.closest("[data-del-artisan]");
+    const approve = e.target.closest("[data-approve-artisan]");
+    if (approve) {
+      try {
+        await call(`/artisans/${approve.dataset.approveArtisan}`, { method: "PUT", body: { is_approved: true } });
+        flash("Taller aprobado: ya aparece en el directorio.");
+        await loadArtisans();
+      } catch (err) { flash(err.message); }
+    }
     if (edit) openArtisanForm(state.artisans.find((a) => a.id === Number(edit.dataset.editArtisan)));
     if (del) {
       const a = state.artisans.find((x) => x.id === Number(del.dataset.delArtisan));
@@ -190,11 +210,11 @@
   }
 
   function openProductForm(p) {
-    if (!state.artisans.length) return flash("Primero crea al menos un taller.");
+    if (!state.artisans.some((a) => a.is_approved)) return flash("Primero crea o aprueba al menos un taller.");
     $("productForm").hidden = false;
     $("productFormTitle").textContent = p ? "Editar pieza" : "Nueva pieza";
     $("pId").value = p ? p.id : "";
-    $("pArtisan").value = p ? p.artisan_id : state.artisans[0].id;
+    $("pArtisan").value = p ? p.artisan_id : state.artisans.find((a) => a.is_approved).id;
     $("pTitle").value = p ? p.title : "";
     $("pCategory").value = p ? p.category : "";
     $("pPrice").value = p ? p.price : "";
