@@ -158,9 +158,9 @@ Para agregar compañeros: repositorio → **Settings → Collaborators → Add p
 
 | Nombre | Rol | GitHub |
 |---|---|---|
-| Nombre Apellido | Desarrollo Full-Stack | [@usuario](https://github.com/usuario) |
+| No | Desarrollo Full-Stack | [@usuario](https://github.com/usuario) |
 | Nombre Apellido | Backend / Base de datos | [@usuario](https://github.com/usuario) |
-| Nombre Apellido | Frontend / Diseño | [@usuario](https://github.com/usuario) |
+| Giovanny Sosa | Frontend / Diseño | [@giovannysosa41-crypto](https://github.com/giovannysosa41-crypto) |
 
 ## 📄 Licencia
 
