@@ -48,9 +48,8 @@ Plataforma web de **comercio justo** orientada a la difusión cultural y comerci
 
 ---
 
-## ⚙️ Instalación y configuración del entorno
-
-### 1. Clonar el repositorio
+## ⚙️ Instalación y configuración del entorno clonar repositorio
 ```bash
 git clone [https://github.com/FilibertoA10/vuelo-y-tradicion-app.git](https://github.com/FilibertoA10/vuelo-y-tradicion-app.git)
 cd vuelo-y-tradicion-app
+```
