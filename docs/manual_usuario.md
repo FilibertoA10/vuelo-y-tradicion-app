@@ -1,14 +1,14 @@
-# Manual de Usuario ó Vuelo y TradiciÛn
+# Manual de Usuario -- Vuelo y Tradici√≥n
 
-## 1. DescripciÛn general
-GuÌa b·sica para navegar y utilizar las funciones principales de la aplicaciÛn **Vuelo y TradiciÛn**.
+## 1. Descripci√≥n general
+Gu√≠a b√°sica para navegar y utilizar las funciones principales de la aplicaci√≥n **Vuelo y Tradici√≥n**.
 
 ## 2. Funciones principales
-- **Cat·logo y categorÌas:** Explora los productos disponibles y filtra por categorÌa.
-- **Buscador:** Localiza productos especÌficos de forma r·pida.
-- **Stock:** Consulta la disponibilidad de los artÌculos.
+- **Cat√°logo y categor√≠as:** Explora los productos disponibles y filtra por categor√≠a.
+- **Buscador:** Localiza productos espec√≠ficos de forma r√°pida.
+- **Stock:** Consulta la disponibilidad de los art√≠culos.
 - **Carrito de compras:** Agrega, revisa o ajusta los productos seleccionados.
 - **Registro de usuario:** Sigue los pasos indicados en `INSTRUCCIONES_REGISTRO.md` para crear o administrar tu cuenta.
 
 ## 3. Evidencias de funcionamiento
-En esta secciÛn se documentan las pruebas y vistas generales del funcionamiento del sistema.
+En esta secci√≥n se documentan las pruebas y vistas generales del funcionamiento del sistema.
