@@ -39,6 +39,6 @@ Los artesanos se registran solos en `registro.html`. Su taller **no aparece púb
 - A mano: regístrate → entra a `admin.html` → Talleres → **Aprobar** → el taller sale en `GET /api/artisans`.
 
 ## Cosas a tener en cuenta
-- La API de registro no limita cuántas veces se puede llamar. Para publicarlo en internet conviene agregar un límite por IP (por ejemplo con `slowapi`) o un captcha.
+- La API de registro no limita cuántas veces se puede llamar, para publicarlo en internet conviene agregar un límite por IP (por ejemplo con `slowapi`) o un captcha.
 - El artesano registrado ya tiene correo y contraseña, pero tu proyecto todavía no tiene un panel para que ellos mismos suban piezas: eso lo sigue haciendo el administrador.
 - Los compradores no necesitan cuenta (el carrito termina en WhatsApp), por eso el formulario es solo para talleres.
