@@ -1,14 +1,24 @@
-# Manual de Usuario ó Vuelo y TradiciÛn
+# Manual de Usuario ‚Äî Vuelo y Tradici√≥n
 
-## 1. DescripciÛn general
-GuÌa b·sica para navegar y utilizar las funciones principales de la aplicaciÛn **Vuelo y TradiciÛn**.
+# Manual de Usuario ‚Äì Vuelo y Tradici√≥n
 
-## 2. Funciones principales
-- **Cat·logo y categorÌas:** Explora los productos disponibles y filtra por categorÌa.
-- **Buscador:** Localiza productos especÌficos de forma r·pida.
-- **Stock:** Consulta la disponibilidad de los artÌculos.
-- **Carrito de compras:** Agrega, revisa o ajusta los productos seleccionados.
+## 1. Descripci√≥n general
+Gu√≠a b√°sica para navegar y utilizar las funciones principales de la aplicaci√≥n web **Vuelo y Tradici√≥n** (cat√°logo de productos artesanales, consulta de disponibilidad y carrito de compras).
+
+## 2. Requisitos y puesta en marcha b√°sica
+- **Entorno:** Navegador web actualizado y servicios locales activos seg√∫n la configuraci√≥n del proyecto (`backend`, `database` y `frontend`; consulta el `README.md` y `.env.example` para variables de entorno y puertos).
+- **Acceso:** Abrir la URL local de la aplicaci√≥n en el navegador una vez levantados los servicios.
+
+## 3. Funciones principales
+- **Cat√°logo y categor√≠as:** Explora los productos disponibles y filtra por categor√≠a.
+- **Buscador:** Localiza productos espec√≠ficos de forma r√°pida por nombre o palabra clave.
+- **Stock:** Consulta la disponibilidad de los art√≠culos antes de agregarlos.
+- **Carrito de compras:** Agrega, revisa, ajusta cantidades o elimina los productos seleccionados.
 - **Registro de usuario:** Sigue los pasos indicados en `INSTRUCCIONES_REGISTRO.md` para crear o administrar tu cuenta.
 
-## 3. Evidencias de funcionamiento
-En esta secciÛn se documentan las pruebas y vistas generales del funcionamiento del sistema.
+## 4. Evidencias de funcionamiento y pruebas
+- **Flujo de navegaci√≥n y cat√°logo:** Verificar que cargue la vista principal, las categor√≠as y el buscador sin errores visibles en pantalla.
+- **Gesti√≥n de stock y carrito:** Comprobar que al a√±adir productos se actualice el carrito y se respete la disponibilidad reportada.
+
+### Diagrama de funcionamiento y arquitectura
+![Diagrama de Funcionamiento y Arquitectura](diagrama_funcionamiento.jpg.jpeg)
