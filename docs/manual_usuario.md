@@ -1,6 +1,5 @@
 # Manual de Usuario — Vuelo y Tradición
 
-# Manual de Usuario – Vuelo y Tradición
 
 ## 1. Descripción general
 Guía básica para navegar y utilizar las funciones principales de la aplicación web **Vuelo y Tradición** (catálogo de productos artesanales, consulta de disponibilidad y carrito de compras).
