@@ -1,0 +1,16 @@
+# Arquitectura del Sistema — Vuelo y Tradición
+
+## 1. Patrón arquitectónico
+El sistema implementa una arquitectura **cliente-servidor desacoplada en tres capas** basada en principios **API REST** e intercambio de datos en formato **JSON**:
+
+1. **Capa de Presentación (Frontend):** Desarrollada con HTML5, CSS3 y JavaScript (Fetch API). Se compone de cuatro vistas principales:
+   * `index.html`: Catálogo público, buscador en vivo, filtros por categoría y cesta de pedido con comprobante visual.
+   * `registro.html`: Formulario de alta para nuevos talleres artesanales.
+   * `artesano.html`: Panel de autogestión de piezas y control de existencias (stock).
+   * `admin.html`: Panel de moderación, aprobación de talleres y CRUD global.
+2. **Capa Lógica (Backend):** Implementada en **Python 3.10+** con **FastAPI** y servidor **Uvicorn**, utilizando **SQLAlchemy** como ORM y tokens **JWT (RFC 7519)** con cifrado **bcrypt** para proteger las rutas administrativas.
+3. **Capa de Datos (Persistencia):** Base de datos relacional **MySQL / MariaDB** administrada con XAMPP / phpMyAdmin, compuesta por las tablas normalizadas `users`, `artisans` y `products`.
+
+## 2. Flujo de comunicación
+* El navegador realiza peticiones HTTP (`GET`, `POST`, `PUT`, `DELETE`) hacia los *endpoints* `/api/...`.
+* Para el cierre de pedidos (`POST /api/checkout/whatsapp`), el servidor valida que el stock sea suficiente, agrupa las piezas por taller y genera el enlace directo `https://wa.me/` con el resumen del pedido sin cobrar comisiones.
